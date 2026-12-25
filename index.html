@@ -1,38 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chronos Grid — Deep Work & Timezone Optimizer</title>
-  <meta name="description" content="Timezone-aware schedule and deep work block optimizer for solo founders and distributed engineers.">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronos Grid — Multi-Timezone Deep Work Planner</title>
+  <meta name="description" content="Interactive multi-timezone schedule matrix, golden overlap finder, focus ratio analytics, and ICS export for solo founders and distributed engineers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-container">
-    <header class="app-header">
-      <div class="logo-area">
-        <svg class="app-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
-          <circle cx="16" cy="16" r="10" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4 2"/>
-          <path d="M16 8V16L21 21" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#0F172A"/>
-              <stop offset="1" stop-color="#1E1B4B"/>
-            </linearGradient>
-          </defs>
+  <div class="frame-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" stroke="#c5f43a" stroke-width="2"></rect>
+          <line x1="11" y1="1" x2="11" y2="31" stroke="#2c3340" stroke-width="1.5"></line>
+          <line x1="21" y1="1" x2="21" y2="31" stroke="#2c3340" stroke-width="1.5"></line>
+          <rect x="12" y="8" width="8" height="16" fill="#c5f43a"></rect>
         </svg>
-        <div class="logo-text">
-          <h1>CHRONOS GRID</h1>
-          <span class="badge">Project 365 Studio</span>
+        <div>
+          <span class="brand-name">CHRONOS GRID</span>
+          <span class="brand-tag">PROJECT 001 / 365 · PRODUCTIVITY</span>
         </div>
       </div>
 
-      <div class="header-actions">
-        <div class="utc-clock" id="utcClock" aria-label="Current UTC Time">UTC 00:00:00</div>
-        <button id="btnShare" class="btn btn-secondary" title="Share Schedule URL">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-          Share Grid
-        </button>
-        <button id="btnExportICS" class="btn btn-primary" title="Export .ics File">
-          <svg width="16" height="16" viewBox=
+      <div class="topbar-right">
+        <div class="clock-chip mono" id="utc-clock" aria-label="Current UTC time">UTC 00:00:00</div>
+        <button type="button" class="btn btn-secondary" id="btn-share">Copy Share Link</button>
+        <button type="button" class="btn btn-primary" id="btn-export-ics">Export .ics</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-grid" aria-label="Overview and Focus Metrics">
+        <div class="intro-card">
+          <p class="eyebrow">TIMEZONE-AWARE DEEP WORK</p>
+          <h1>Protect long focus blocks across distributed clocks.</h1>
+          <p class="lede">
+            Add team timezones, spot exact golden overlap windows automatically, paint your 24-hour day, and export real calendar blocks—no accounts, runs fully in your browser.
+          </p>
+          <div class="brush-bar" role="group" aria-label="Select schedule block brush">
+            <span class="brush-label mono">PAINT MODE:</span>
+            <button type="button" class="brush-btn is-active" data-brush="deep">
+              <span class="dot dot-deep"></span> Deep Work
+            </button>
+            <button type="button" class="brush-btn" data-brush="meeting">
+              <span class="dot dot-meeting"></span> Meeting
+            </button>
+            <button type="button" class="brush-btn" data-brush="async">
+              <span class="dot dot-async"></span> Async
+            </button>
+            <button type="button" class="brush-btn" data-brush="rest">
+              <span class="dot dot-rest"></span> Rest
+            </button>
+          </div>
+        </div>
+
+        <aside class="metrics-card" aria-label="Live Focus Ratio Analytics">
+          <div class="metrics-head">
+            <p class="eyebrow">FOCUS RATIO ANALYTICS</p>
+            <button type="button" class="link-reset mono" id="btn-reset">Reset Default</button>
+          </div>
+          <div class="metric-row">
+            <div class="metric-box">
+              <span class="metric-label mono">DEEP WORK</span>
+              <span class="metric-val mono accent-deep" id="stat-deep">0h (0%)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label mono">MEETINGS</span>
+              <span class="metric-val mono accent-meeting" id="stat-meeting">0h (0%)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label mono">LONGEST STREAK</span>
+              <span class="metric-val mono" id="stat-streak">0h</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label mono">GOLDEN OVERLAP</span>
+              <span class="metric-val mono accent-overlap" id="stat-overlap">0h</span>
+            </div>
+          </div>
+          <div class="ratio-bar" aria-label="24 hour allocation bar">
+            <div class="seg-deep" id="bar-deep"></div>
+            <div class="seg-meeting" id="bar-meeting"></div>
+            <div class="seg-async" id="bar-async"></div>
+            <div class="seg-rest" id="bar-rest"></div>
+          </div>
+          <p class="overlap-summary mono" id="overlap-summary">Golden UTC overlap hours: —</p>
+        </aside>
+      </section>
+
+      <section class="matrix-panel" aria-labelledby="matrix-heading">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">24-HOUR UTC MATRIX</p>
+            <h2 id="matrix-heading">Multi-Timezone &amp; Deep Work Planner</h2>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-secondary" id="btn-auto-plan">Auto-Protect Focus</button>
+            <button type="button" class="btn btn-primary" id="btn-add-tz">+ Add Timezone</button>
+          </div>
+        </div>
+
+        <div class="legend-strip mono">
+          <span><i class="dot dot-deep"></i> Deep Work</span>
+          <span><i class="dot dot-meeting"></i> Meeting</span>
+          <span><i class="dot dot-async"></i> Async</span>
+          <span><i class="dot dot-rest"></i> Rest</span>
+          <span><i class="swatch-overlap"></i> Golden Overlap (all members awake)</span>
+        </div>
+
+        <div class="matrix-scroll" id="matrix-scroll">
+          <div class="matrix-grid" id="matrix-grid" role="grid" aria-label="24-hour timezone matrix"></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="card" aria-labelledby="timer-heading">
+          <div class="panel-head tight">
+            <div>
+              <p class="eyebrow">EXECUTION RHYTHM</p>
+              <h2 id="timer-heading">Focus Block Timer</h2>
+            </div>
+            <label class="sound-toggle mono">
+              <input type="checkbox" id="sound-toggle"> Chime on end
+            </label>
+          </div>
+          <div class="timer-display mono" id="timer-display" aria-live="polite">50:00</div>
+          <div class="preset-row">
+            <button type="button" class="btn btn-ghost is-active" data-minutes="50">50m Deep</button>
+            <button type="button" class="btn btn-ghost" data-minutes="25">25m Sprint</button>
+            <button type="button" class="btn btn-ghost" data-minutes="90">90m Monolith</button>
+          </div>
+          <div class="timer-actions">
+            <button type="button" class="btn btn-primary" id="btn-timer-start">Start</button>
+            <button type="button" class="btn btn-secondary" id="btn-timer-reset">Reset</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="roster-heading">
+          <div class="panel-head tight">
+            <div>
+              <p class="eyebrow">TEAM WORKING BOUNDS</p>
+              <h2 id="roster-heading">Active Clocks</h2>
+            </div>
+            <span class="mono muted" id="tz-count">0 / 6 clocks</span>
+          </div>
+          <div class="roster-list" id="roster-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Chronos Grid · Built autonomously by Project 365 Studio · Zero tracking, localStorage only.</span>
+      <span class="mono muted">MIT License</span>
+    </footer>
+  </div>
+
+  <dialog id="tz-dialog" class="modal" aria-labelledby="tz-dialog-title">
+    <form method="dialog" class="modal-body" id="tz-form">
+      <div class="modal-head">
+        <h3 id="tz-dialog-title">Add Timezone Clock</h3>
+        <button type="button" class="btn-icon" id="btn-dialog-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <label class="field">
+        <span class="mono">LABEL</span>
+        <input type="text" id="tz-label" maxlength="24" placeholder="e.g. Design Lead" required>
+      </label>
+      <label class="field">
+        <span class="mono">IANA TIMEZONE</span>
+        <select id="tz-select" required></select>
+      </label>
+      <div class="field-pair">
+        <label class="field">
+          <span class="mono">WORK START (0–23)</span>
+          <input type="number" id="tz-start" min="0" max="23" value="9" required>
+        </label>
+        <label class="field">
+          <span class="mono">WORK END (1–24)</span>
+          <input type="number" id="tz-end" min="1" max="24" value="18" required>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Clock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
