@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronos Grid — Deep Work & Timezone Optimizer</title>
+  <meta name="description" content="Timezone-aware schedule and deep work block optimizer for solo founders and distributed engineers.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="app-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+          <circle cx="16" cy="16" r="10" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4 2"/>
+          <path d="M16 8V16L21 21" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0F172A"/>
+              <stop offset="1" stop-color="#1E1B4B"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="logo-text">
+          <h1>CHRONOS GRID</h1>
+          <span class="badge">Project 365 Studio</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="utc-clock" id="utcClock" aria-label="Current UTC Time">UTC 00:00:00</div>
+        <button id="btnShare" class="btn btn-secondary" title="Share Schedule URL">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          Share Grid
+        </button>
+        <button id="btnExportICS" class="btn btn-primary" title="Export .ics File">
+          <svg width="16" height="16" viewBox=
